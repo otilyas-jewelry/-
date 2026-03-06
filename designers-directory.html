@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>איגוד המעצבים — מאגר בעלי מקצוע</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0e0d0b;
+  --surface: #161512;
+  --surface2: #1d1b17;
+  --border: #2a2720;
+  --border-light: #332f28;
+  --gold: #c9a96e;
+  --gold-light: #e0c898;
+  --gold-dim: #7a6440;
+  --cream: #f5f0e6;
+  --muted: #6b6355;
+  --text: #d4cfc5;
+  --accent: #8b4a2a;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Heebo', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.4;
+}
+
+header {
+  position: relative;
+  padding: 0 60px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.header-bg {
+  position: absolute; inset: 0;
+  background: 
+    radial-gradient(ellipse 80% 60% at 15% 50%, rgba(201,169,110,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 80% at 85% 20%, rgba(139,74,42,0.05) 0%, transparent 50%);
+}
+.header-lines {
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(201,169,110,0.04) 39px, rgba(201,169,110,0.04) 40px);
+}
+.header-inner {
+  position: relative; z-index: 1;
+  max-width: 1300px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr auto;
+  align-items: center; gap: 40px;
+  padding: 60px 0 52px;
+}
+.eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.eyebrow-line { width: 40px; height: 1px; background: var(--gold-dim); }
+.eyebrow-text { font-size: 0.68rem; letter-spacing: 0.25em; color: var(--gold-dim); text-transform: uppercase; font-weight: 300; }
+h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 300; line-height: 0.95; letter-spacing: -0.02em; color: var(--cream); }
+h1 em { font-style: italic; color: var(--gold); }
+.tagline { margin-top: 20px; font-size: 0.82rem; color: var(--muted); font-weight: 300; letter-spacing: 0.08em; max-width: 340px; line-height: 1.7; }
+.header-right { display: flex; flex-direction: column; gap: 0; align-items: flex-end; }
+.stat-item { display: flex; align-items: baseline; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--border); width: 160px; }
+.stat-item:last-child { border-bottom: none; }
+.stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; font-weight: 300; color: var(--gold); line-height: 1; }
+.stat-label { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+.controls-bar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(14,13,11,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.controls-inner { max-width: 1300px; margin: 0 auto; padding: 0 60px; display: flex; align-items: stretch; }
+.search-zone { flex: 1; position: relative; display: flex; align-items: center; border-left: 1px solid var(--border); padding: 0 24px; }
+.search-zone svg { position: absolute; right: 24px; color: var(--gold-dim); pointer-events: none; }
+input[type="search"] { width: 100%; background: transparent; border: none; outline: none; font-family: 'Heebo', sans-serif; font-size: 0.85rem; color: var(--text); padding: 18px 36px 18px 0; direction: rtl; }
+input[type="search"]::placeholder { color: var(--muted); }
+input[type="search"]::-webkit-search-cancel-button { display: none; }
+.tab-group { display: flex; }
+.tab-btn { background: none; border: none; border-left: 1px solid var(--border); padding: 18px 28px; font-family: 'Heebo', sans-serif; font-size: 0.75rem; letter-spacing: 0.1em; color: var(--muted); cursor: pointer; transition: all 0.25s; text-transform: uppercase; position: relative; white-space: nowrap; }
+.tab-btn::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--gold); transform: scaleX(0); transition: transform 0.25s; }
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--gold); }
+.tab-btn.active::after { transform: scaleX(1); }
+
+.category-strip { background: var(--surface); border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+.category-strip::-webkit-scrollbar { display: none; }
+.category-strip-inner { max-width: 1300px; margin: 0 auto; padding: 0 60px; display: flex; gap: 0; align-items: stretch; }
+.cat-btn { background: none; border: none; border-left: 1px solid var(--border); padding: 11px 18px; font-family: 'Heebo', sans-serif; font-size: 0.72rem; color: var(--muted); cursor: pointer; white-space: nowrap; transition: all 0.2s; letter-spacing: 0.04em; }
+.cat-btn:first-child { border-right: 1px solid var(--border); }
+.cat-btn:hover { color: var(--gold-light); background: rgba(201,169,110,0.04); }
+.cat-btn.active { color: var(--gold); background: rgba(201,169,110,0.07); }
+
+main { max-width: 1300px; margin: 0 auto; padding: 52px 60px 100px; }
+
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.section-title-group { display: flex; align-items: baseline; gap: 16px; }
+.section-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; color: var(--cream); letter-spacing: 0.02em; }
+.section-count { font-size: 0.72rem; color: var(--gold-dim); letter-spacing: 0.1em; }
+
+.studios-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 80px; }
+
+.studio-card {
+  background: var(--surface); padding: 32px;
+  transition: background 0.3s; position: relative; overflow: hidden;
+  animation: fadeIn 0.4s ease both;
+}
+.studio-card::before {
+  content: ''; position: absolute; top: 0; right: 0;
+  width: 3px; height: 0;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  transition: height 0.4s ease;
+}
+.studio-card:hover { background: var(--surface2); }
+.studio-card:hover::before { height: 60%; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.card-cat-tag { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+.card-cat-tag::before { content: ''; display: inline-block; width: 16px; height: 1px; background: var(--gold-dim); }
+.studio-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 400; color: var(--cream); line-height: 1.1; margin-bottom: 4px; letter-spacing: -0.01em; }
+.studio-name { font-size: 0.75rem; color: var(--muted); font-weight: 300; margin-bottom: 16px; letter-spacing: 0.06em; }
+.studio-desc { font-size: 0.8rem; line-height: 1.7; color: #8a8070; margin-bottom: 20px; font-weight: 300; }
+.info-list { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid var(--border); }
+.info-row { display: flex; align-items: flex-start; gap: 10px; font-size: 0.77rem; color: #7a7060; }
+.info-row svg { flex-shrink: 0; margin-top: 1px; color: var(--gold-dim); }
+.info-row a { color: var(--gold); text-decoration: none; transition: color 0.2s; word-break: break-all; }
+.info-row a:hover { color: var(--gold-light); }
+.card-actions { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+.action-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1px solid var(--border-light); border-radius: 2px; font-family: 'Heebo', sans-serif; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: all 0.22s; background: transparent; }
+.action-btn:hover { border-color: var(--gold-dim); color: var(--gold); background: rgba(201,169,110,0.05); }
+
+.suppliers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+.supplier-card { background: var(--surface); padding: 24px 28px; transition: background 0.25s; position: relative; animation: fadeIn 0.4s ease both; }
+.supplier-card:hover { background: var(--surface2); }
+.sup-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.sup-cat { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-dim); padding: 3px 8px; border: 1px solid var(--border-light); border-radius: 1px; white-space: nowrap; flex-shrink: 0; }
+.sup-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; color: var(--cream); letter-spacing: 0.01em; line-height: 1.2; }
+.sup-detail { font-size: 0.76rem; color: #7a7060; margin-bottom: 12px; font-weight: 300; line-height: 1.5; }
+.sup-contact { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+.sup-phone, .sup-email, .sup-addr { display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; padding: 4px 9px; border-radius: 2px; }
+.sup-phone { color: var(--gold); background: rgba(201,169,110,0.06); border: 1px solid rgba(201,169,110,0.12); }
+.sup-email { color: var(--gold); background: rgba(201,169,110,0.06); border: 1px solid rgba(201,169,110,0.12); }
+.sup-addr { color: #8a8070; background: rgba(255,255,255,0.03); border: 1px solid var(--border); }
+.sup-recommender { font-size: 0.7rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; margin-top: 10px; line-height: 1.6; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 5px; }
+.sup-recommender strong { color: var(--gold-dim); font-weight: 400; }
+.sup-note { font-size: 0.7rem; color: #6a6050; font-style: italic; margin-top: 4px; line-height: 1.5; width: 100%; }
+
+.no-results { display: none; text-align: center; padding: 120px 20px; color: var(--muted); }
+.no-results h3 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; color: var(--cream); margin-bottom: 10px; }
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 2px; }
+
+@media (max-width: 768px) {
+  header, main { padding-right: 20px; padding-left: 20px; }
+  .controls-inner, .category-strip-inner { padding-right: 20px; padding-left: 20px; }
+  .header-inner { grid-template-columns: 1fr; gap: 24px; }
+  .header-right { flex-direction: row; width: 100%; }
+  .stat-item { width: auto; flex: 1; border-bottom: none; border-left: 1px solid var(--border); }
+  h1 { font-size: 2.5rem; }
+  .studios-grid, .suppliers-grid { grid-template-columns: 1fr; }
+  .tab-btn { padding: 16px 16px; font-size: 0.7rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-bg"></div>
+  <div class="header-lines"></div>
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">רשת מקצועית · עיצוב ישראלי</span>
+      </div>
+      <h1>איגוד<br><em>המעצבים</em></h1>
+      <p class="tagline">מאגר בעלי מקצוע, ספקים ושותפים עסקיים לקהילת המעצבים</p>
+    </div>
+    <div class="header-right">
+      <div class="stat-item"><span class="stat-num">37</span><span class="stat-label">סטודיות</span></div>
+      <div class="stat-item"><span class="stat-num">85</span><span class="stat-label">ספקים</span></div>
+      <div class="stat-item"><span class="stat-num">15</span><span class="stat-label">תחומים</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="controls-bar">
+  <div class="controls-inner">
+    <div class="tab-group">
+      <button class="tab-btn active" data-tab="all">הכל</button>
+      <button class="tab-btn" data-tab="studios">סטודיות</button>
+      <button class="tab-btn" data-tab="suppliers">ספקים</button>
+    </div>
+    <div class="search-zone">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="search" id="searchInput" placeholder="חיפוש לפי שם, תחום, מיקום...">
+    </div>
+  </div>
+</div>
+
+<div class="category-strip"><div class="category-strip-inner" id="catStrip"></div></div>
+
+<main>
+  <div id="studiosSection">
+    <div class="section-header">
+      <div class="section-title-group">
+        <h2 class="section-title">סטודיות ומותגים</h2>
+        <span class="section-count" id="studioCount"></span>
+      </div>
+    </div>
+    <div class="studios-grid" id="studiosGrid"></div>
+  </div>
+  <div id="suppliersSection" style="margin-top: 80px;">
+    <div class="section-header">
+      <div class="section-title-group">
+        <h2 class="section-title">ספקים ונותני שירות</h2>
+        <span class="section-count" id="supplierCount"></span>
+      </div>
+    </div>
+    <div class="suppliers-grid" id="suppliersGrid"></div>
+  </div>
+  <div class="no-results" id="noResults">
+    <h3>לא נמצאו תוצאות</h3>
+    <p>נסי מילת חיפוש אחרת</p>
+  </div>
+</main>
+
+<script>
+const studios = [
+  { brand: "סטודיו NACHSHON", name: "תומר ואדוה", category: "רהיטים", desc: "סטודיו ישראלי לעיצוב ולייצור רהיטים — פריטים קטלוגיים ופריטים קאסטום מיד", phone: "054-2548691 / 054-7299288", email: "studio@nachshonstudio.com", address: "ברזילי 12, ת\"א | טובים 2, חיפה", instagram: "https://www.instagram.com/nachshonstudio/", website: "https://www.nachshonstudio.com/" },
+  { brand: "סטודיו YARNATAK", name: "גאיה ומריה", category: "שטיחים וטקסטיל", desc: "עיצוב וייצור שטיחים לקיר ולרצפה, עבודות טקסטיל בעבודת יד, סדנאות", phone: "052-3757464", email: "yarnatak@gmail.com", address: "שרה 5, חיפה", instagram: "https://www.instagram.com/yarnatak", website: "https://www.yarnatak.com" },
+  { brand: "סטודיו גיא משעלי", name: "גיא ורחלי", category: "תאורה", desc: "עיצוב וייצור גופי תאורה", phone: "054-4706449 / 054-5646260", address: "ישראל מסלנט 35, תל אביב", instagram: "https://www.guymishaly.design", website: "https://www.guymishaly.design" },
+  { brand: "סטודיו Perpel", name: "פרח פיטרסה", category: "קרמיקה", desc: "קרמיקה והדפסות תלת מימד", phone: "058-6660242", email: "studioperpel@gmail.com", address: "יצחק שדה 32", instagram: "https://www.instagram.com/studio.perpel", website: "https://studioperpel.com" },
+  { brand: "שים אדרי", name: "שים", category: "רהיטים ואביזרים", desc: "מעצב רהיטים לבית, טקסטיל", phone: "054-7334344", email: "Shimedri@gmail.com", address: "הרצל 49, ת\"א", website: "https://Shimedri.co.il" },
+  { brand: "סטודיו NoRo", name: "נעם רוזנברג", category: "קרמיקה", desc: "יצירת פריטי קרמיקה דקורטיבית ושימושית בבניית יד, סדנאות", phone: "051-5791357", email: "Noamrosenberg@gmail.com", address: "היצירה 16, מתחם הבורסה, רמת גן", instagram: "https://www.instagram.com/noamrosenberg.art", website: "https://NoRo-art.com" },
+  { brand: "HERBET", name: "עידן הרבט", category: "אלמנטים אדריכליים וריהוט", desc: "עיצוב וייצור אלמנטים אדריכליים, תאורה וריהוט Made Custom, מגוון חומרים וטכנולוגיות", phone: "052-6348948", email: "Idan@studioherbet.com", address: "היצירה 7, רחובות", instagram: "https://www.instagram.com/studio_herbet/", website: "https://www.studioherbet.com" },
+  { brand: "A'HOS", name: "עידן הרבט", category: "ריהוט לבעלי חיים", desc: "מותג לעיצוב מוצר בתחום ה-Pet Living", phone: "052-6348948", email: "Info@hosa-design.com", address: "נס ציונה, גולדה מאיר 3", instagram: "https://www.instagram.com/hosa_petfurniture/", website: "https://www.hosa-design.com" },
+  { brand: "סטודיו ZALKIND", name: "חן זלקינד", category: "תאורה וריהוט", desc: "עיצוב ויצור ריהוט ותאורה", phone: "050-6998635", email: "Zalkindesign@gmail.com", address: "קבוצת יבנה", instagram: "https://www.instagram.com/zalkind_chen", website: "https://www.zalkind-design.com/" },
+  { brand: "Objects ABS | א.ב.ש", name: "אבי בן שושן", category: "קרמיקה ועיצוב מוצר", desc: "סטודיו לעיצוב קרמי, עבודות קיר ואריחים, מייצר עבודות בהזמנה", phone: "050-8111699", email: "info@absobjects.com", address: "דרך בגין 14, תל אביב יפו", website: "https://www.absobjects.com" },
+  { brand: "Tack and Rack", name: "מיה ויובל טל", category: "ריהוט ואביזרים", desc: "מותג ריהוט ואביזרים המתמחה בסביבת המשרד", phone: "03-5604940 / 050-5544504", email: "maya@rackandtack.com", address: "שונצינו 2, תל אביב", instagram: "https://www.instagram.com/rackandtack/", website: "https://rackandtack.com" },
+  { brand: "Amir Yarden", name: "ירדן עמיר", category: "עיצוב רהיטים", desc: "מעצב וחוקר הפועל בגישה פרקטית-מחקרית לקראפט, חקר חומרים ופבריקציה דיגיטלית", phone: "052-4251299", email: "studio@yardenamir.com", address: "תל אביב", instagram: "https://www.instagram.com/yardenamirstudio", website: "https://yardenamir.com" },
+  { brand: "OTILYAS", name: "טלי שפריצר דלל", category: "תכשיטים", desc: "תכשיטי אמנות לבישה", phone: "054-7829289", email: "otilyas@gmail.com", address: "שינקין 17, תל אביב", instagram: "https://www.instagram.com/otilyas_jewelry", website: "https://www.otilyas.com" },
+  { brand: "סטודיו צ'חה", name: "איה ברין", category: "גופי תאורה", desc: "עיצוב וייצור גופי תאורה לRETAIL מייד וקאסטום", phone: "054-5596700", email: "aya@studiocheha.com", address: "מושב מזור, המייסדים 10", instagram: "https://www.instagram.com/studio_cheha", website: "https://www.studiocheha.co.il" },
+  { brand: "Glass it's!", name: "הודיה בן אליהו", category: "פיסול זכוכית", desc: "פיסול זכוכית במבער — צמחים, מסגרות, חרקים, מיניאטורות ויצירות בהזמנה אישית", phone: "052-4740899", email: "sshhooxx@walla.com", address: "דרך חברון 12, ירושלים", instagram: "https://www.instagram.com/hodaya_ben_eliahu", website: "https://hodaya-glass.com" },
+  { brand: "OME", name: "מיכל בר-נס", category: "פריטי עיצוב לבית", desc: "יצירות בהתאמה אישית, רקמות קול, קומפוזיציות בחיתוך לייזר, עיצובים בהדפסת 3D", phone: "054-4519804", email: "michalbarness@gmail.com", address: "עצמון 33, רמת השרון", instagram: "https://www.instagram.com/ome.michalbn", website: "https://www.ome-art.co.il" },
+  { brand: "נעה למדן הקיני", name: "נעה למדן הקיני", category: "פיסול זכוכית", desc: "ניפוח ופיסול עבודות זכוכית בסדרות one of a kind — כלים קטנים ותאורה", phone: "050-3929050", email: "noa.lamdan.hakeiny@gmail.com", address: "בזל, תל אביב", instagram: "https://www.instagram.com/noa_lamdan_glass/" },
+  { brand: "STUDIO SPOON SILVER", name: "אור דגן", category: "תכשיטים ואביזרים לבית", desc: "עיצוב וייצור תכשיטי כסף משובצי אבנים, נרות ופמוטים", phone: "052-8417678", email: "orr@orrdagan.com", address: "ברנר 2, תל אביב", instagram: "https://www.instagram.com/silver_spoon_studio/", website: "https://www.silverspoonstudio.shop/" },
+  { brand: "studio TAO", name: "טל יגודובסקי ועדי טובלי", category: "קרמיקה", desc: "עיצוב וייצור מוצרי פרימיום בטכניקת יציקות קרמיות — גופי תאורה ולימוד תבניות", phone: "053-2100005", email: "Tao2022studio@gmail.com", address: "סמטת הש\"ך 5, תל אביב", instagram: "https://www.instagram.com/tao_designstudio" },
+  { brand: "יובל בוכשטב", name: "יובל בוכשטב", category: "עיצוב מעץ", desc: "פריטים דקורטיביים ושימושיים למטבח מעץ מקומי מלוקט בטכניקות חריטה וגילוף", phone: "054-3514077", email: "buchshtab1@gmail.com", address: "דרך מול הים 4, כפר ויתקין", instagram: "https://www.instagram.com/yuval_buchshtab" },
+  { brand: "סטודיו VELVART", name: "קרן ולורט", category: "תאורה ומוצרים לבית", desc: "עיצוב וייצור מוצרים עם טקסטורות בהשראת הטבע: גופי תאורה, ריהוט ואקססוריז לבית", phone: "052-6655391", email: "info@velvartt.com", address: "פתח תקווה", instagram: "https://www.instagram.com/velvart_", website: "https://www.velvartt.com/" },
+  { brand: "סטודיו Tone", name: "נטע אוסישקין וסתיו פרג׳י", category: "קרמיקה", desc: "עיצוב וייצור כלים בהדפסת תלת מימד של קרמיקה — התאמה אישית לצבע, צורה, טקסטורה", phone: "054-8190197", email: "hello@studiotonedesigns.com", address: "תל אביב", instagram: "https://www.instagram.com/tone___studio" },
+  { brand: "STUDIO MELZER", name: "יהונתן מלצר", category: "גופי תאורה", desc: "גופי תאורה בהדפסה 3D מחומרים קרמיים", phone: "050-6208237", email: "Jonathan@melzerstudio.com", address: "מושב פתחיה", instagram: "https://www.instagram.com/melzer.studio/", website: "https://www.melzerstudio.com/" },
+  { brand: "יערה רבינוביץ", name: "יערה רבינוביץ", category: "עבודות קיר וגופי תאורה", desc: "שפה מינימליסטית של עיגול וקו, חימר ובזלת", phone: "054-5912922", email: "rabinovitch.yaara@gmail.com", address: "קיבוץ עמיר, הגליל העליון", instagram: "https://www.instagram.com/yaara.rabinovitch", website: "https://yaararabinovitch.com/" },
+  { brand: "מור נוב", name: "מור נוב", category: "תכשיטים ואופנה", desc: "תכשיטי כסף ופליז עם ציפויי זהב, עיצוב אופנה ותכשיטים בתלת מימד", phone: "054-7939777", email: "mornovdesign@gmail.com", address: "רמת גן", instagram: "https://www.instagram.com/mornov.jewelry", website: "https://mornov.com" },
+  { brand: "STUDIO AMOYO", name: "אביב מור יוסף", category: "הדפסות תלת מימד בקרמיקה", desc: "גופי תאורה, אומנות קיר, פריטים דקורטיביים בהדפסה קרמית", phone: "054-6603253", email: "avivmy1026@gmail.com", address: "תל אביב", website: "https://amoyo.design" },
+  { brand: "Studio Dafi Reis Doron", name: "דפי רייס דורון", category: "גופי תאורה", desc: "מעצבת תעשייתית מייצרת גופי תאורה מזכוכית, מלמדת פיתוח מוצרים בשילוב חומרים", phone: "052-5582223", email: "info@dafireisdoron.com", address: "רחובות", instagram: "https://www.instagram.com/dafireisdoron_studio", website: "https://www.dafireisdoron.com" },
+  { brand: "סטודיו מבוע", name: "אפרת ואביעד", category: "גופי תאורה", desc: "עיצוב וייצור גופי תאורה", phone: "054-7850880" },
+  { brand: "studio reish", name: "רחלי שרפשטיין", category: "עיצוב אובייקטים ומראות", desc: "עיצוב אובייקטים ומראות", phone: "052-6446080", email: "racheli@reish.co", address: "תל אביב", instagram: "https://www.instagram.com/studio_reish", website: "https://www.reish.co" },
+  { brand: "peel O", name: "יולי מרוז", category: "עיצוב מוצר", desc: "מעצבת, חוקרת ויוצרת דרך פירוק והרכבה של חומרים 'חיים' — פריטי אומנות ועיצוב, הרצאות וסדנאות", phone: "050-9503976", email: "yulimeroz@gmail.com", address: "תל אביב / עמק חפר" },
+  { brand: "סטודיו MYO", name: "מור אמגר, עמרי ניסים, יצחק וקנין", category: "קרמיקה", desc: "קרמיקאים-יוצרים המשלבים קראפט מסורתי עם טכנולוגיות דיגיטליות", phone: "054-4490359", email: "moramgar2@gmail.com", address: "ירושלים", instagram: "https://www.instagram.com/myo.______/" },
+  { brand: "MORGEN", name: "מור גפן", category: "עיצוב תעשייתי וקרמיקה", desc: "מעצבת תעשייתית מייצרת קרמיקה בטכניקת לחיצה לתבניות, טקסטורות בטכניקה ייחודית", phone: "054-6218810", email: "morgeen@gmail.com", address: "פרדס חנה", instagram: "https://www.instagram.com/morgen_design", website: "https://www.morgenceramics.com" },
+  { brand: "BARBURA", name: "ענבר זר", category: "אובייקטים קינטיים", desc: "מעצבת תעשייתית, יוצרת אובייקטים קינטיים מפליז וקרמיקה", phone: "052-3666021", email: "inbar.zer@gmail.com", address: "מושב ביצרון", instagram: "https://www.instagram.com/barbura.kinetic.art/", website: "https://barburastudio.com" },
+  { brand: "EKA", name: "קטי קנבסקי פרוסו", category: "עיצוב משטחים ושימור", desc: "סטודיו לניהול פרויקטים בתחומי עיצוב משטחים, עיטור, שימור היסטורי — עיצוב בהזמנה אישית", phone: "054-4768347", email: "ketty@ekastudio.co", address: "תל אביב", instagram: "https://www.instagram.com/ekastudio.co", website: "https://www.ekastudio.co/" },
+  { brand: "Studio N", name: "אן שטרית", category: "טקסטיל ושירותים גרפיים", desc: "מעצבת טקסטיל, אריגת שטיחים בעבודת יד בהזמנה אישית, שירותים גרפיים — מיתוג, באנרים", phone: "054-2298092", email: "Annshitrit@gmail.com", address: "תל אביב", instagram: "https://www.instagram.com/annshitrit" },
+  { brand: "סטודיו GULveDEK", name: "גל קופליק", category: "קרמיקה ועיצוב מוצר", desc: "עיצוב כלים שימושיים בכלים טכנולוגים, יצור סדרות ביציקה, הדרכת קורסים וסדנאות", phone: "054-3117097", email: "info@gulvedek.com", address: "מולדת 3, תל אביב", instagram: "https://www.instagram.com/gulvedek/", website: "https://www.gulvedek.com" },
+  { brand: "Studio Samuel", name: "דביר סמואל", category: "קרמיקה", desc: "עיצוב וייצור כלי קרמיקה לבית בהדפסה תלת ממדית", phone: "050-3161527", email: "dvir@studiosamuel.design", address: "הנגב 8, תל אביב", instagram: "https://www.instagram.com/dvirsamuel/", website: "https://www.studiosamuel.design" },
+  { brand: "סטודיו נוב | StudioKnob", name: "עדי עזר ויותם שפרוני", category: "תאורה ופרטי עיצוב", desc: "עיצוב וייצור בהתאמה אישית בטכניקות ייחודיות + הרצאות, תוכן וסדנאות", phone: "054-7916216", email: "knobmail@gmail.com", address: "מצפה 2, שוהם", instagram: "https://www.instagram.com/studio_knob", website: "https://www.studioknob.com" }
+];
+
+const suppliers = [
+  { category: "תכנון וביצוע", supplier: "HERBET", detail: "ליווי והפקה של פרויקטים מורכבים — ריהוט, תאורה, אלמנטים מתכנון עד ביצוע", phone: "052-6348948", address: "היצירה 7, רחובות", recommender: "עידן" },
+  { category: "CNC", supplier: "אורן", detail: "CNC עץ", phone: "054-726-7126", recommender: "בעלות מלאכה" },
+  { category: "CNC", supplier: "מריה — דיוק", detail: "CNC עץ", phone: "052-8611356", recommender: "נטע טסלר" },
+  { category: "CNC", supplier: "מעיין צבי", detail: "CNC עץ", phone: "054-5900287", recommender: "איילת הוכהויזר" },
+  { category: "הדמיות", supplier: "עומרי לב", detail: "הדמיות תלת ממד", phone: "054-301-3073", recommender: "לב אברהם, אן שטרית", note: "אן — ממליצה מאוד!" },
+  { category: "הדפסה / דפוס", supplier: "pix", detail: "דפוס על מסקנטיפ", recommender: "גיא משעלי" },
+  { category: "הדפסה / דפוס", supplier: "ש.ארמה", detail: "דפוס על מסקנטיפ", recommender: "מיי קאהן" },
+  { category: "הדפסה / דפוס", supplier: "קובי רן", detail: "הדפסה וחיתוך טקסט", address: "בורסה, רמת גן", recommender: "קרן ולורט", note: "מקצועיים, מחירים גבוהים" },
+  { category: "הדפסה / דפוס", supplier: "וואלי מדבקות", detail: "הדפסה וחיתוך טקסט", phone: "052-2594313", recommender: "דורית פרוביזור", note: "מקצועיים ונעימים, מחירים סבבה" },
+  { category: "הדפסה / דפוס", supplier: "לירון מידני", detail: "הדפסה תלת ממד", phone: "054-5932544", recommender: "לירון מידני", note: "מעצב תעשייתי בעצמו" },
+  { category: "התזת חול", supplier: "רון קנדל", detail: "התזת חול", phone: "052-256-3055", recommender: "דפי רייס דורון", note: "לא זול" },
+  { category: "זכוכית", supplier: "האחים לוי", detail: "זגג", address: "דרך יפו, ת\"א", recommender: "כרם קמינסקי" },
+  { category: "זכוכית", supplier: "גרין גלאס", detail: "זגג", recommender: "כרם קמינסקי" },
+  { category: "זכוכית", supplier: "שלמה מראות", detail: "זגג", address: "בר יוחאי, ת\"א", phone: "052-340-6017", recommender: "דפי רייס דורון" },
+  { category: "חומרי אריזה", supplier: "מרכז הקופסאות", detail: "קרטונים", recommender: "נעמה בן משה" },
+  { category: "חומרי אריזה", supplier: "אופיר ספקים", detail: "קרטונים", address: "כפר קאסם", recommender: "דנה לוי" },
+  { category: "חומרי אריזה", supplier: "אלירן קרטונים", detail: "קרטונים", phone: "054-487-4776", recommender: "מעיין בן יונה" },
+  { category: "חומרי אריזה", supplier: "אריזות קרטוני / גייטיק", detail: "קרטונים בהזמנה אישית", phone: "08-9153395", recommender: "כרם קמינסקי, נטע טסלר", note: "הזמנה אישית ולא ביוקר" },
+  { category: "חומרי אריזה", supplier: "סטוקרטון", detail: "קרטונים — מגוון עצום", recommender: "שאול כהן", note: "לא מספקים מהיום להיום" },
+  { category: "חומרי אריזה", supplier: "ארז שקיות", detail: "שקיות", recommender: "נטע טסלר" },
+  { category: "חומרי אריזה", supplier: "מורפק", detail: "קרטונים", address: "ראשון לציון", recommender: "דנה לוי" },
+  { category: "חומרי אריזה", supplier: "ש.ש אריזות", detail: "קרטונים לפי מידה", address: "חולון", phone: "052-5503466", recommender: "אסף וינברום", note: "לא זולים אבל מייצרים לפי מידה" },
+  { category: "חומרי אריזה", supplier: "כל קרטון", detail: "קרטונים", address: "הסנהדרין 34, יבנה", phone: "052-6000373", recommender: "כרם קמינסקי" },
+  { category: "חומרי אריזה", supplier: "ענק הארזים", detail: "קרטונים — קטלוג מידות קבועות", address: "יבנה", recommender: "חן זלקינד" },
+  { category: "חומרי אריזה", supplier: "גיל אריזות", detail: "קרטונים", address: "היצירה, רמת גן", recommender: "אורי שיפרין" },
+  { category: "חומרי גלם", supplier: "סטאר רוכסנים", detail: "רוכסנים", recommender: "בעלות מלאכה" },
+  { category: "חומרי גלם", supplier: "כל תבריג", detail: "ברגים ובורגים", recommender: "תמרה אפרת" },
+  { category: "חומרי גלם", supplier: "מיר בית הבורג", detail: "ברגים ובורגים", recommender: "ראק אנד טאק" },
+  { category: "חומרי גלם", supplier: "קינג בורג", detail: "ברגים ובורגים", recommender: "ראק אנד טאק" },
+  { category: "חומרי גלם", supplier: "אור פרו", detail: "מגנטים", address: "הר ציון 104, תל אביב", recommender: "רחלי סטודיו Reish" },
+  { category: "חומרי גלם", supplier: "ארד מתכות", detail: "מוטות אלומיניום", recommender: "גיא משעלי" },
+  { category: "חיתוך לייזר", supplier: "לייזרקאט4", detail: "חיתוך לייזר פליז", phone: "058-766-1110", recommender: "רחלי סטודיו Reish", note: "נחמדים ומקצועיים" },
+  { category: "חיתוך לייזר", supplier: "ג'ט לייזר", detail: "חיתוך לייזר פליז", recommender: "כרם קמינסקי" },
+  { category: "חיתוך לייזר", supplier: "יואל שרפמן", detail: "חיתוך לייזר מתכות + כיפוף", address: "ראשון לציון", phone: "052-243-9751", recommender: "איוטה, דולי רחמים", note: "עושים את כל מה שמחפשים" },
+  { category: "חיתוך לייזר", supplier: "דקוטק", detail: "חיתוך לייזר מתכות", address: "געש", phone: "054-577-7188", recommender: "חן תעוז, סטודיו נחשון", note: "מקסים" },
+  { category: "חיתוך לייזר", supplier: "CUT PAPER", detail: "חיתוך לייזר נייר", phone: "03-6007997", recommender: "שים אדרי", note: "מעולים" },
+  { category: "חיתוך לייזר", supplier: "אלמוג פרספקס", detail: "חיתוך לייזר", phone: "054-8056657", recommender: "דפי רייס דורון" },
+  { category: "ייעוץ עסקי", supplier: "טלי לבינגר", detail: "ייעוץ עסקי", phone: "052-521-6216", recommender: "תמרה אפרת, נטע טסלר, מור תמיר" },
+  { category: "ייעוץ עסקי", supplier: "תמר פרידמן", detail: "ייעוץ עסקי", recommender: "מאי בר לבב, דפי רייס דורון" },
+  { category: "ייעוץ עסקי", supplier: "קרן ארזי", detail: "ייעוץ עסקי", recommender: "יערה נוסבוים" },
+  { category: "משלוחים", supplier: "גל שליחויות", detail: "שליחויות בארץ", phone: "050-555-9923", recommender: "דויד ODAKA", note: "50 ש\"ח כולל מע\"מ, שירותיים מאוד" },
+  { category: "משלוחים", supplier: "אייל הובלות", detail: "הובלה — עץ, קרמיקה, בדים", phone: "052-877-7016", recommender: "אסף וינברום" },
+  { category: "משלוחים", supplier: "אברהם מסיקה", detail: "שליחויות", phone: "050-743-3936", recommender: "גיא מגידס", note: "בנאדם נחמד מאד" },
+  { category: "משלוחים", supplier: "עודד", detail: "שליחויות", phone: "052-5255758", recommender: "נחשון", note: "מומלץ, עבדנו כמה פעמים" },
+  { category: "משלוחים", supplier: "שי חדד", detail: "הובלה כולל הרכבה", phone: "050-6578886", recommender: "דורון בעלות מלאכה", note: "מומלץ מאוד" },
+  { category: "משלוחים", supplier: "יוני שליחויות", detail: "משלוחים קטנים — טוסטוס", phone: "050-7926639", recommender: "אמיר קמרי" },
+  { category: "משלוחים", supplier: "GETPACKAGE", detail: "שליחויות ארציות ללא מינימום", recommender: "טלי שפריצר", note: "35 ש\"ח בטווח 20 ק\"מ" },
+  { category: "משלוחים", supplier: "HFD", detail: "שליחויות ארציות", recommender: "דנה לוי, ליאור שחר", note: "לרוב סבבה, מידי פעם בעומסים יש פאשלות" },
+  { category: "משלוחים", supplier: "איזישיפ", detail: "שליחויות — גמיש, ללא התחייבות", recommender: "דורית פרוביזור" },
+  { category: "משלוחים", supplier: "קובי הובלות קטנות", detail: "הובלות קטנות", phone: "050-72861680", recommender: "גילה בביץ" },
+  { category: "משלוחים", supplier: "אורי עובדיה", detail: "אריזה ושילוח לחו\"ל", phone: "050-5778282", recommender: "אדם שלוי", note: "ארז כלים לשילוח" },
+  { category: "מתכות", supplier: "אהרון", detail: "השחרת פליז", phone: "054-5727207", recommender: "דפי רייס דורון" },
+  { category: "מתכות", supplier: "יוסי ארט מפעלי מתכת", detail: "ערגול", phone: "054-735-4128", recommender: "חן תעוז" },
+  { category: "מתכות", supplier: "אלי שלמה", detail: "עיבוד שבבי מקצועי", phone: "054-5312847", recommender: "דפי רייס דורון", note: "מקצועי, לא זול" },
+  { category: "מתכות", supplier: "יהודה", detail: "עיבוד שבבי", phone: "054-4762376", recommender: "אסף וינברום" },
+  { category: "מתכות", supplier: "מעוז", detail: "פחח כיפוף מתכות", phone: "054-5465522", recommender: "סטודיו נוב" },
+  { category: "נגרות", supplier: "עומר צימרמן", detail: "פודיום / פודיומים", phone: "050-644-0225", recommender: "אסף וינברום" },
+  { category: "סוכן ביטוח", supplier: "אורן איילון", detail: "ביטוחים", phone: "054-773-0969", recommender: "יערה נוסבוים, נטע טסלר", note: "שתיהן ממליצות" },
+  { category: "סוכן ביטוח", supplier: "אתי אייזנברג", detail: "ביטוחים", phone: "050-533-4423", recommender: "טלי שפריצר", note: "נתנה הצעה הוגנת" },
+  { category: "עורך דין", supplier: "רחלי", detail: "מדיניות מוצרים, עו\"ד", email: "rachel@rzslaw.com", recommender: "מור נוב, יערה נוסבוים, שאול כהן", note: "הכי טובה בפער ומהממת!!" },
+  { category: "עורך דין", supplier: "זיו אנג'ל", detail: "עו\"ד", phone: "054-446-6863", recommender: "חן תעוז", note: "מומלץ בחום רב" },
+  { category: "עץ", supplier: "דקור עץ", detail: "חיתוך עץ לפי מידה", address: "שוקן, ת\"א", recommender: "ירדן עמיר" },
+  { category: "עץ", supplier: "במידה", detail: "חיתוך עץ לפי תוכניות", recommender: "דורון בעלות מלאכה" },
+  { category: "פרספקס", supplier: "אקרילית", detail: "קופסאות פרספקס לתצוגה", phone: "054-7733316", recommender: "שאול כהן" },
+  { category: "פרספקס", supplier: "אורן עבודות פרספקס", detail: "קופסאות פרספקס לתצוגה", phone: "055-5581545", recommender: "לב אברהם" },
+  { category: "פרספקס", supplier: "גלי פלסט", detail: "פרספקס", recommender: "גיא משעלי" },
+  { category: "צביעה", supplier: "חביב", detail: "צביעה בתנור", address: "הזורע 7, חולון", phone: "050-455-6015", recommender: "אסף וינברום" },
+  { category: "צביעה", supplier: "קובי ברטון", detail: "צביעה מתכות", phone: "050-6933544", recommender: "סטודיו נוב", note: "עבודה סבירה וזול משמעותית" },
+  { category: "צביעה", supplier: "דניאל", detail: "צביעה מתכות", phone: "03-6829965", recommender: "IOTA", note: "עבודה טובה" },
+  { category: "צביעה", supplier: "יניב חולון", detail: "צביעה מתכות", phone: "052-2673662", recommender: "גיא משעלי" },
+  { category: "צביעה", supplier: "ששון", detail: "צביעה מתכות, כמויות קטנות, מגוון צבעים", address: "הכישור 2, חולון", phone: "052-2584886", recommender: "ראק אנד טאק, חן זלקינד", note: "איכותי אך יקר יחסית" },
+  { category: "צלמים", supplier: "איה", detail: "צילומי מוצר", phone: "052-5323617", recommender: "ראק אנד טאק" },
+  { category: "צלמים", supplier: "מיידן גיל", detail: "צילומי מוצר", phone: "050-2578517", recommender: "סטודיו נוב" },
+  { category: "צלמים", supplier: "איליה", detail: "צלם מוצר", phone: "050-3625669", recommender: "שים אדרי, חן זלקינד", note: "עובד איתו כבר עשור, מעולה" },
+  { category: "צלמים", supplier: "נדב גורן", detail: "צלם", phone: "050-8804704", recommender: "שאול כהן" },
+  { category: "צלמים", supplier: "רועי מזרחי", detail: "צלם", phone: "054-791-6945", recommender: "תמר ברניצקי", note: "הצלם שלי כבר 12 שנים" },
+  { category: "צלמים", supplier: "אלי כהן", detail: "צלמת + צילומי פרופיל", phone: "054-4334487", recommender: "דפי רייס דורון", note: "מדהימה וטובה בקונספט" },
+  { category: "צלמים", supplier: "אלכס פרלמן", detail: "ימי צילום, נוסע לסטודיו", phone: "972547267680", recommender: "יהונתן מלצר", note: "מומלץ בחום" },
+  { category: "רואה חשבון", supplier: "אלעד", detail: "רו\"ח", phone: "050-7755028", recommender: "נטע טסלר", note: "נעים, אכפתי וסבלני" },
+  { category: "רואה חשבון", supplier: "אריה גואטה", detail: "משרד גדול", phone: "03-5755189", recommender: "נחשון", note: "מאוד ממליצים, זמינות גבוהה" },
+  { category: "רואה חשבון", supplier: "עדי שפירא", detail: "רו\"ח", phone: "054-5403921", recommender: "חן תעוז", note: "מחיר מטורף ושירות משעשע" },
+  { category: "רואה חשבון", supplier: "יניב קרן", detail: "רו\"ח", phone: "050-549-7444", recommender: "מור נוב" },
+  { category: "רואה חשבון", supplier: "רפי יום טוב", detail: "רו\"ח", phone: "052-679-2808", recommender: "להלי פרילינג", note: "ממליצה מאוד" },
+  { category: "רפד", supplier: "צורי אושר", detail: "רפדייה", phone: "050-783454", recommender: "נעמה בן משה", note: "ממש ממליצה" },
+  { category: "רפד", supplier: "סרגיי בראון", detail: "רפדייה", phone: "052-5871023", recommender: "חן זלקינד", note: "אחלה" },
+  { category: "ריתוך", supplier: "גל חדד", detail: "עבודות ריתוך", phone: "054-832-1489", recommender: "מור MYO" },
+  { category: "שיווק ופרסום", supplier: "הנד", detail: "קידום שירותים תרבותיים", phone: "054-9944058", recommender: "" },
+  { category: "שיווק ופרסום", supplier: "מישל בראל", detail: "Shopify", phone: "050-471-7004", recommender: "תמר ברניצקי", note: "מומלצת" },
+  { category: "תלייה", supplier: "רומן", detail: "הנדימן, תלייה של אמנות", phone: "050-305-8686", recommender: "יעה בינוביץ" },
+  { category: "תלייה", supplier: "שי פרי", detail: "הנדימן — מעצב בעצמו", phone: "054-454-1441", recommender: "תמר ברניצקי, גילי סטודיו דווקא", note: "מקצועי ונעים" },
+];
+
+const icon = {
+  phone: `<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.77 10.8 19.79 19.79 0 0 1 1.72 2.18 2 2 0 0 1 3.71 0h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 7.91a16 16 0 0 0 6.72 6.72l1.06-1.06a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+  email: `<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`,
+  pin: `<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  ig: `<svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`,
+  web: `<svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+  star: `<svg width="10" height="10" fill="currentColor" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>`
+};
+
+let currentTab = 'all', activeCategory = null, searchQuery = '';
+
+const allCats = () => {
+  if (currentTab === 'studios') return [...new Set(studios.map(s => s.category))].sort();
+  if (currentTab === 'suppliers') return [...new Set(suppliers.map(s => s.category))].sort();
+  return [...new Set([...studios.map(s => s.category), ...suppliers.map(s => s.category)])].sort();
+};
+
+function renderCatStrip() {
+  const strip = document.getElementById('catStrip');
+  strip.innerHTML = '';
+  const all = document.createElement('button');
+  all.className = 'cat-btn' + (!activeCategory ? ' active' : '');
+  all.textContent = 'הכל';
+  all.onclick = () => { activeCategory = null; renderAll(); };
+  strip.appendChild(all);
+  allCats().forEach(cat => {
+    const b = document.createElement('button');
+    b.className = 'cat-btn' + (activeCategory === cat ? ' active' : '');
+    b.textContent = cat;
+    b.onclick = () => { activeCategory = cat; renderAll(); };
+    strip.appendChild(b);
+  });
+}
+
+function buildStudioCard(s, delay) {
+  const el = document.createElement('div');
+  el.className = 'studio-card';
+  el.style.animationDelay = `${delay}s`;
+  el.dataset.search = [s.brand, s.name, s.category, s.desc, s.address || ''].join(' ').toLowerCase();
+
+  let rows = '';
+  if (s.phone) rows += `<div class="info-row">${icon.phone}<span>${s.phone}</span></div>`;
+  if (s.email) rows += `<div class="info-row">${icon.email}<a href="mailto:${s.email}">${s.email}</a></div>`;
+  if (s.address) rows += `<div class="info-row">${icon.pin}<span>${s.address}</span></div>`;
+
+  let acts = '';
+  if (s.instagram) acts += `<a href="${s.instagram}" target="_blank" class="action-btn">${icon.ig} אינסטגרם</a>`;
+  if (s.website) acts += `<a href="${s.website}" target="_blank" class="action-btn">${icon.web} אתר</a>`;
+
+  el.innerHTML = `
+    <div class="card-cat-tag">${s.category}</div>
+    <div class="studio-brand">${s.brand}</div>
+    <div class="studio-name">${s.name}</div>
+    <div class="studio-desc">${s.desc}</div>
+    ${rows ? `<div class="info-list">${rows}</div>` : ''}
+    ${acts ? `<div class="card-actions">${acts}</div>` : ''}
+  `;
+  return el;
+}
+
+function buildSupplierCard(s, delay) {
+  const el = document.createElement('div');
+  el.className = 'supplier-card';
+  el.style.animationDelay = `${delay}s`;
+  el.dataset.search = [s.supplier, s.category, s.detail, s.recommender || '', s.address || '', s.note || ''].join(' ').toLowerCase();
+
+  let contact = '';
+  if (s.phone) contact += `<span class="sup-phone">${icon.phone}${s.phone}</span>`;
+  if (s.email) contact += `<span class="sup-email">${icon.email}${s.email}</span>`;
+  if (s.address) contact += `<span class="sup-addr">${icon.pin}${s.address}</span>`;
+
+  el.innerHTML = `
+    <div class="sup-header">
+      <div class="sup-name">${s.supplier}</div>
+      <span class="sup-cat">${s.category}</span>
+    </div>
+    <div class="sup-detail">${s.detail}</div>
+    ${contact ? `<div class="sup-contact">${contact}</div>` : ''}
+    ${s.recommender ? `<div class="sup-recommender">${icon.star} <strong>${s.recommender}</strong>${s.note ? `<div class="sup-note">${s.note}</div>` : ''}</div>` : ''}
+  `;
+  return el;
+}
+
+function renderAll() {
+  const sg = document.getElementById('studiosGrid');
+  const pg = document.getElementById('suppliersGrid');
+  sg.innerHTML = ''; pg.innerHTML = '';
+
+  const showS = currentTab !== 'suppliers';
+  const showP = currentTab !== 'studios';
+  const q = searchQuery.toLowerCase();
+
+  document.getElementById('studiosSection').style.display = showS ? '' : 'none';
+  document.getElementById('suppliersSection').style.display = showP ? '' : 'none';
+
+  let sc = 0, pc = 0;
+
+  if (showS) {
+    studios.forEach((s, i) => {
+      if (activeCategory && s.category !== activeCategory) return;
+      if (q && ![s.brand, s.name, s.category, s.desc, s.address || ''].join(' ').toLowerCase().includes(q)) return;
+      sg.appendChild(buildStudioCard(s, i * 0.025));
+      sc++;
+    });
+  }
+  if (showP) {
+    suppliers.forEach((s, i) => {
+      if (activeCategory && s.category !== activeCategory) return;
+      if (q && ![s.supplier, s.category, s.detail, s.recommender || '', s.note || ''].join(' ').toLowerCase().includes(q)) return;
+      pg.appendChild(buildSupplierCard(s, i * 0.018));
+      pc++;
+    });
+  }
+
+  document.getElementById('studioCount').textContent = sc ? `${sc} רשומות` : '';
+  document.getElementById('supplierCount').textContent = pc ? `${pc} רשומות` : '';
+  document.getElementById('noResults').style.display = (sc + pc === 0) ? 'block' : 'none';
+  renderCatStrip();
+}
+
+document.getElementById('searchInput').addEventListener('input', e => { searchQuery = e.target.value; renderAll(); });
+document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  currentTab = b.dataset.tab;
+  activeCategory = null;
+  renderAll();
+}));
+
+renderAll();
+</script>
+</body>
+</html>
